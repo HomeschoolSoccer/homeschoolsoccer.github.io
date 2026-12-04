@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Step Up | Homeschool Soccer LLC</title>
+<link rel="icon" type="image/png" href="LOGO_Homeschool2026_transparente.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#EAF3F9;color:#1E3345;font-family:'DM Sans',sans-serif;line-height:1.5}
+  main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+  .card{background:#fff;border:1px solid #D7E7F1;border-radius:18px;padding:24px 20px}
+  img{display:block;width:120px;margin:0 auto 12px}
+  h1{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;text-align:center;margin:0}
+  .sub{text-align:center;color:#4A6376;margin:4px 0 16px}
+  label{display:block;font-weight:700;font-size:14px;margin-top:12px}
+  input[type=text],input[type=email],input[type=tel],select{width:100%;padding:12px;margin-top:4px;border:1.5px solid #C3DAE8;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#1E3345}
+  .texto{margin-top:18px;background:#F4F9FB;border:1px solid #D7E7F1;border-radius:12px;padding:4px 14px;font-size:14px}
+  .check{display:flex;gap:10px;align-items:center;margin-top:16px}
+  .check input{width:22px;height:22px;flex:none}
+  button,.btn{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:12px;background:#5C7F53;color:#fff;font:700 16px 'DM Sans',sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+  button:disabled{opacity:.6}
+  #msg{margin-top:12px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <img src="LOGO_Homeschool2026_transparente.png" alt="Homeschool Soccer">
+    <h1>Homeschool Soccer - Step Up</h1>
+    <p class="sub">Enero y febrero / January and February</p>
+
+    <form onsubmit="enviar(event)">
+      <label>Padre o madre / Parent name<input type="text" id="nombre" required></label>
+      <label>Correo / Email<input type="email" id="correo" required></label>
+      <label>Teléfono / Phone<input type="tel" id="telefono" required></label>
+      <div id="hijos"></div>
+
+      <div class="texto">
+      <p><b>En EMA elija / In EMA choose:</b><br>
+      Sports Lessons - $320 per Session (16 clases/classes, 2x semana/week)<br>
+      Sports Lessons - $160 per Session (8 clases/classes, 1x semana/week)<br>
+      Solo alumnos nuevos / New students only: Sports Participation Fees/Team Fees - $160
+      (no reembolsable / non-refundable)<br>
+      Cantidad / Quantity: 1 por cada hijo / per child</p>
+
+      <p><b>Autorización de pago de respaldo</b><br>
+      Autorizo a Homeschool Soccer LLC a guardar mi tarjeta de crédito como respaldo para los períodos que yo
+      confirme hasta el 30 de junio de 2027. Al aceptar confirmo enero y febrero. Marzo-abril y mayo-junio se
+      confirman por separado antes de la fecha de reserva.<br>
+      Cada período confirmado se contrata completo, sin cancelación. Reservaré los fondos en EMA antes del
+      15 de diciembre, 15 de febrero y 15 de abril, según el período, y aprobaré cada factura, enviada después
+      de las clases, dentro de 5 días.<br>
+      Podrá cobrarse mi tarjeta, hasta el total de mi plan por período: si no reservé a tiempo (4 de enero,
+      1 de marzo o 3 de mayo) o si no apruebo una factura en plazo. Me avisarán 3 días antes.<br>
+      Podrá aplicarse un recargo de hasta 3%, sin superar el costo de procesamiento, una vez cumplidos los
+      requisitos de aviso. No se cobrará un período no confirmado, ni dos veces el mismo.<br>
+      Las clases suspendidas por clima extremo, enfermedad del coach u otra causa externa se reprogramarán; si
+      no es posible, no se cobrarán o se devolverá lo cobrado según las reglas de Step Up. Las ausencias
+      personales no se recuperan. La autorización termina cuando no queden montos pendientes de la temporada.</p>
+
+      <p><b>Backup payment authorization</b><br>
+      I authorize Homeschool Soccer LLC to save my credit card as a backup for the periods I confirm through
+      June 30, 2027. By accepting, I confirm January and February. March-April and May-June are confirmed
+      separately before the reservation date.<br>
+      Each confirmed period is contracted in full, with no cancellation. I will reserve funds in EMA before
+      December 15, February 15 and April 15, as applicable, and approve each invoice, sent after classes, within
+      5 days.<br>
+      My card may be charged, up to my plan total per period: if I did not reserve on time (January 4, March 1
+      or May 3) or if I do not approve an invoice on time. I will be notified 3 days before.<br>
+      A surcharge of up to 3%, not above processing cost, may apply once notice requirements are met. An
+      unconfirmed period will not be charged, nor the same period twice.<br>
+      Classes cancelled due to extreme weather, coach illness or other external causes will be rescheduled; if
+      not possible, they will not be charged or will be refunded under Step Up rules. Personal absences are not
+      made up. This authorization ends when no season amounts remain unpaid.</p>
+      </div>
+
+      <label class="check"><input type="checkbox" id="acepta" required> Acepto / I agree</label>
+      <button type="submit" id="boton">Continuar / Continue</button>
+      <div id="msg" aria-live="polite"></div>
+    </form>
+  </div>
+</main>
+
+<script>
+  // Link del script Link Stripe
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxsepPQv4BmQZZ3ASnYS6X82zGcE_geGqBCAtC6PGL1fJw0jBOXtLgB967LY5dk3lkj/exec';
+
+  var caja = document.getElementById('hijos');
+  for (var n = 1; n <= 4; n++) {
+    var opcional = n > 1 ? ' (opcional / optional)' : '';
+    caja.insertAdjacentHTML('beforeend',
+      '<label>Hijo / Child ' + n + opcional + '<input type="text" id="hijo' + n + '"' + (n === 1 ? ' required' : '') + '></label>' +
+      '<label>Plan ' + n + '<select id="plan' + n + '"' + (n === 1 ? ' required' : '') + '>' +
+      '<option value="">Elegir / Choose</option>' +
+      '<option value="2">2x semana / week - $320</option>' +
+      '<option value="1">1x semana / week - $160</option></select></label>');
+  }
+
+  function enviar(e) {
+    e.preventDefault();
+    var boton = document.getElementById('boton');
+    var msg = document.getElementById('msg');
+    var hijos = [];
+    for (var i = 1; i <= 4; i++) {
+      hijos.push({ nombre: document.getElementById('hijo' + i).value.trim(),
+                   plan: document.getElementById('plan' + i).value });
+    }
+    if (hijos.some(function (h) { return !!h.nombre !== !!h.plan; })) {
+      msg.textContent = 'Complete nombre y plan de cada hijo / Add name and plan for each child';
+      return;
+    }
+    boton.disabled = true;
+    msg.textContent = 'Un momento... / Please wait...';
+
+    // credentials 'omit': no usa las cuentas de Google abiertas en el teléfono
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        nombre: document.getElementById('nombre').value,
+        correo: document.getElementById('correo').value,
+        telefono: document.getElementById('telefono').value,
+        hijos: hijos,
+        acepta: document.getElementById('acepta').checked
+      })
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (r) {
+        if (r.error) throw new Error(r.error);
+        msg.innerHTML = '';
+        var a = document.createElement('a');
+        a.href = r.url;
+        a.className = 'btn';
+        a.textContent = 'Guardar tarjeta / Save card (max. $' + r.total + ')';
+        msg.appendChild(a);
+      })
+      .catch(function (err) {
+        boton.disabled = false;
+        msg.textContent = 'No se pudo enviar / Could not send: ' + err.message;
+      });
+  }
+</script>
+</body>
+</html>
