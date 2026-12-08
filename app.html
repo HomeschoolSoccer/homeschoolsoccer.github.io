@@ -614,7 +614,7 @@
 
       <div class="cal-col">
         <div class="cal-col-title" data-i18n="calH2b">Dates With No Practice</div>
-        <p class="cal-season" data-i18n="calP">Season Aug 3, 2026 – May 31, 2027</p>
+        <p class="cal-season" data-i18n="calP">Season Aug 3, 2026 – June 30, 2027</p>
         <div class="cal-list" id="feriadosPortal"></div>
       </div>
     </div>
@@ -736,7 +736,7 @@ const translations = {
     heroBadge:'Temporada 2026–2027', heroTitulo:'Bienvenidas, familias',
     heroSub:'Donde cada entrenamiento es una oportunidad para aprender, crecer y disfrutar del juego.',
     portalEyebrow:'Calendario', calH2:'Entrenamiento Semanal', calH2b:'Fechas sin práctica', calH2b2:'Entrenamiento y Fechas de la Temporada',
-    calP:'Temporada 3 de agosto de 2026 al 31 de mayo de 2027',
+    calP:'Temporada 3 de agosto de 2026 al 30 de junio de 2027',
     homeSub:'Bienvenido de nuevo a tu club.',
     navInicio:'Inicio', navCalendario:'Calendario', navPractica:'Práctica', navNewsletter:'Novedades', navActividades:'Eventos',
     dayMonday:'Lunes', dayWednesday:'Miércoles',
@@ -781,7 +781,7 @@ const translations = {
     heroBadge:'Season 2026–2027', heroTitulo:'Welcome, families',
     heroSub:'Where every training is an opportunity to learn, grow, and enjoy the game.',
     portalEyebrow:'Calendar', calH2:'Weekly Training', calH2b:'Dates With No Practice', calH2b2:'Weekly Training & Season Dates',
-    calP:'Season Aug 3, 2026 – May 31, 2027',
+    calP:'Season Aug 3, 2026 – June 30, 2027',
     homeSub:'Welcome back to your club.',
     navInicio:'Home', navCalendario:'Calendar', navPractica:'Practice', navNewsletter:'News', navActividades:'Events',
     dayMonday:'Monday', dayWednesday:'Wednesday',
@@ -1079,7 +1079,7 @@ const FERIADOS = [
   { start: new Date(2027,4,31),  end: new Date(2027,4,31),  nombre: 'Memorial Day', nombreEn: 'Memorial Day' },
 ];
 const SEASON_START = new Date(2026,7,3);
-const SEASON_END = new Date(2027,4,31);
+const SEASON_END = new Date(2027,5,30);
 
 function sameOrBetween(d,s,e){ const t=d.getTime(); return t>=s.getTime() && t<=e.getTime(); }
 function feriadoEnFecha(d){ return FERIADOS.find(f=>sameOrBetween(d,f.start,f.end)) || null; }
