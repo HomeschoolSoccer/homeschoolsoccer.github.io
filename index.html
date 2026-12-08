@@ -236,6 +236,7 @@
     <a href="#programas" data-i18n="navPrograms">Programas</a>
     <a href="#nosotros" data-i18n="navAbout">Nosotros</a>
     <a href="#precios" data-i18n="navPricing">Precios</a>
+    <a href="becas-step-up.html" data-i18n="navStepUp">Step Up</a>
     <a href="app.html" data-i18n="portalTitle">Zona de Jugador</a>
     <div class="langtoggle">
       <button id="btnEs" onclick="setLang('es')">ES</button>
@@ -254,6 +255,7 @@
   <a href="#programas" onclick="toggleMobileMenu(false)" data-i18n="navPrograms">Programas</a>
   <a href="#nosotros" onclick="toggleMobileMenu(false)" data-i18n="navAbout">Nosotros</a>
   <a href="#precios" onclick="toggleMobileMenu(false)" data-i18n="navPricing">Precios</a>
+  <a href="becas-step-up.html" data-i18n="navStepUp">Step Up</a>
   <a href="app.html" data-i18n="portalTitle">Zona de Jugador</a>
   <a href="inscripcion.html" class="navcta" data-i18n="navCta">Inscribite</a>
 </nav>
@@ -371,6 +373,7 @@
     <p style="margin:0;font-size:14px;color:var(--ink);" data-i18n="firstPaymentNote"><strong>Tu primer pago: $320</strong> (inscripción $160 + primera mensualidad $160). Desde el segundo mes, solo pagas la mensualidad de $160.</p>
   </div>
   <a href="inscripcion.html" class="btn-primary" style="display:inline-block;margin-top:22px;" data-i18n="choose">Inscribirme</a>
+  <a href="becas-step-up.html" class="btn-secondary" style="display:inline-block;margin-top:22px;margin-left:10px;" data-i18n="stepupBtn">¿Pagas con Step Up?</a>
   <p class="mono" style="margin-top:18px;font-size:12px;color:#9AAAB6;" data-i18n="priceDisclaimer">Pago por Zelle, coordinamos los detalles al inscribirte.</p>
 </section>
 
@@ -420,7 +423,7 @@
 let currentLang = 'en';
 const translations = {
   es: {
-    tagline:'Temporada 2026-2027', navPrograms:'Programas', navAbout:'Nosotros', navPricing:'Precios', portalTitle:'Zona de Jugador', navCta:'Inscribite',
+    tagline:'Temporada 2026-2027', navPrograms:'Programas', navAbout:'Nosotros', navPricing:'Precios', navStepUp:'Step Up', portalTitle:'Zona de Jugador', navCta:'Inscribite',
     heroBadge:'Fútbol para familias homeschool', heroTitle:'Aprende, crece, y disfruta del juego',
     heroBody:'Entrenamientos pensados para chicos de familias homeschool en Miramar, FL, dos veces por semana, en un ambiente familiar y profesional.',
     ctaPrimary:'Inscribite ahora', ctaSecondary:'Ver programas',
@@ -444,7 +447,7 @@ const translations = {
     pricingTitle:'Precios', pricingNote:'sin sorpresas', pricingIntro:'La inscripción y la mensualidad son dos cargos separados que van juntos - el primer mes se paga la inscripción + la primera mensualidad.', firstPaymentNote:'<strong>Tu primer pago: $320</strong> (inscripción $160 + primera mensualidad $160). Desde el segundo mes, solo pagas la mensualidad de $160.',
     popular:'Pago único', tier1:'Inscripción anual', tier1Body:'Incluye el uniforme oficial del equipo. Se paga una sola vez por temporada.',
     tier2:'Mensualidad', tier2Body:'Se cobra todos los meses mientras el jugador esté activo. Incluye informe semestral de progreso.',
-    choose:'Inscribirme', priceDisclaimer:'Pago por Zelle, coordinamos los detalles al inscribirte.',
+    choose:'Inscribirme', stepupBtn:'¿Pagas con Step Up?', priceDisclaimer:'Pago por Zelle o con tu beca Step Up. Coordinamos los detalles al inscribirte.',
     faqTitle:'Preguntas frecuentes',
     q1:'A qué edad puede empezar mi hijo/a?', a1:'Aceptamos jugadores de 5 a 13 años, agrupados por categoría según su edad.',
     q2:'Qué días y horario entrenan?', a2:'Lunes y Miércoles, de 9:30 a 10:30 AM, en Miramar Regional Park.',
@@ -459,7 +462,7 @@ const translations = {
     interesOk:'Gracias! Te vamos a avisar apenas tengamos novedades.',
   },
   en: {
-    tagline:'Season 2026-2027', navPrograms:'Programs', navAbout:'About Us', navPricing:'Pricing', portalTitle:'Player Zone', navCta:'Register',
+    tagline:'Season 2026-2027', navPrograms:'Programs', navAbout:'About Us', navPricing:'Pricing', navStepUp:'Step Up', portalTitle:'Player Zone', navCta:'Register',
     heroBadge:'Soccer for homeschool families', heroTitle:'Learn, grow, and enjoy the game',
     heroBody:'Training built for homeschool kids in Miramar, FL, twice a week, in a professional, family-first environment.',
     ctaPrimary:'Register now', ctaSecondary:'See programs',
@@ -483,7 +486,7 @@ const translations = {
     pricingTitle:'Pricing', pricingNote:'no surprises', pricingIntro:"Registration and the monthly fee are two separate charges that go together - your first month you pay registration + the first month's fee.", firstPaymentNote:'<strong>Your first payment: $320</strong> (registration $160 + first monthly fee $160). Starting the second month, you only pay the $160 monthly fee.',
     popular:'One-time', tier1:'Annual Registration', tier1Body:'Includes the official team uniform. Paid once per season.',
     tier2:'Monthly Fee', tier2Body:'Billed every month while the player is active. Includes a semester progress report.',
-    choose:'Register', priceDisclaimer:'Paid via Zelle, we coordinate details when you register.',
+    choose:'Register', stepupBtn:'Paying with Step Up?', priceDisclaimer:'Pay by Zelle or with your Step Up scholarship. We coordinate details when you register.',
     faqTitle:'Frequently Asked Questions',
     q1:'What age can my child start?', a1:'We welcome players ages 5 to 13, grouped by category based on age.',
     q2:'What days and time do you train?', a2:'Monday and Wednesday, 9:30 to 10:30 AM, at Miramar Regional Park.',
